@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "code_version": "1.0.0",
+  "status": "FROZEN_ANALYSIS_PROTOCOL",
+  "main_training_config": {
+    "path_relative_to_config": "training.json",
+    "sha256": "173d541807af1cba7b80e2bcf50e7b35c9b092f8bfcd13894f09ee739fc46914"
+  },
+  "dataset": {
+    "path_relative_to_config": "../data/synthetic_v2",
+    "config_hash": "4aa93a5e6a434b569a21fb7bcd02ca3f388117428c9a2936c1dbfe5e4a02d72f",
+    "manifest_sha256": "7d8376d274433d21d9ee24922c3b171165d3d8cb7f092b0c2c5c5e84957fb987"
+  },
+  "selected_model": {
+    "training_scale": "20k",
+    "training_seeds": [42, 43, 44],
+    "representative_seed": 42,
+    "checkpoints": {
+      "42": {
+        "path_relative_to_config": "../outputs/training/20k/seed_42/checkpoints/checkpoint_epoch_0100.pt",
+        "sha256": "0fb41fe034858f01ac4fef3b76b5dd3b62a12181446ca9a115d8c34231728434"
+      },
+      "43": {
+        "path_relative_to_config": "../outputs/training/20k/seed_43/checkpoints/checkpoint_epoch_0100.pt",
+        "sha256": "2d3ccf933f6101a0da37595cfd23706663c795a209a4b5ce09771238c5707bc6"
+      },
+      "44": {
+        "path_relative_to_config": "../outputs/training/20k/seed_44/checkpoints/checkpoint_epoch_0100.pt",
+        "sha256": "2a76852f31acf7dd941d9e6ad32d92e56b8b218dc7cffb0ef6e3fa70d2ca2219"
+      }
+    }
+  },
+  "diagnostics": {
+    "split": "id_test",
+    "inference_seed": 420100,
+    "batch_size": 16,
+    "boundary_margin_pixels": 10,
+    "minimum_coherence": 0.1,
+    "angle_variation_quantiles_per_window": 4,
+    "angle_magnitude_bins_degrees": [0, 15, 30, 45, 90],
+    "bootstrap_seed": 42,
+    "bootstrap_draws": 2000
+  },
+  "diversity": {
+    "split": "id_test",
+    "parent_selection_seed": 42,
+    "parents_per_scenario": 20,
+    "window_id": 24,
+    "realizations_per_parent": 30,
+    "generator_batch_size": 16,
+    "fftma_batch_size": 16,
+    "fftma_row_block": 4,
+    "dssla_workers": 16,
+    "dssla_search_radius": 10,
+    "dssla_max_neighbors": null,
+    "simulation_seed": 424200,
+    "bootstrap_seed": 42,
+    "bootstrap_draws": 2000
+  },
+  "fair_timing": {
+    "split": "id_test",
+    "parent_selection_seed": 42,
+    "parent_count": 20,
+    "parents_per_scenario": 10,
+    "window_id": 24,
+    "realizations_per_parent": 50,
+    "total_realizations": 1000,
+    "representative_generator_seed": 42,
+    "generator_batch_size": 16,
+    "fftma_batch_size": 16,
+    "fftma_row_block": 4,
+    "dssla_worker_counts": [1, 16],
+    "dssla_search_radius": 10,
+    "dssla_max_neighbors": null,
+    "gpu_warmup_repeats": 2,
+    "dssla_warmup_tasks_per_worker": 1,
+    "measured_repeats": 5,
+    "seed": 42,
+    "generation_only_definition": "In-memory method execution with initialized model/simulator; CUDA input is already device-resident for cGAN/FFT-MA, and DSS-LA inputs plus worker pool are ready.",
+    "end_to_end_definition": "Reading the 20 fixed angle windows from manifest-backed NPY shards, expanding them to 1000 requested realizations, device transfer where applicable, method execution, synchronization, and finite output materialization; Python import and checkpoint/model initialization are excluded."
+  }
+}

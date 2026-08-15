@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "code_version": "1.0.0",
+  "dataset": {
+    "path_relative_to_config": "../data/synthetic_v2",
+    "config_hash": "4aa93a5e6a434b569a21fb7bcd02ca3f388117428c9a2936c1dbfe5e4a02d72f",
+    "manifest_sha256": "7d8376d274433d21d9ee24922c3b171165d3d8cb7f092b0c2c5c5e84957fb987",
+    "training_scenarios": {
+      "fold": 0.5,
+      "fold_fault": 0.5
+    }
+  },
+  "runtime": {
+    "device": "cuda",
+    "batch_size": 16,
+    "amp": true,
+    "amp_dtype": "float16",
+    "gradient_accumulation": false,
+    "gradient_accumulation_steps": 1,
+    "dataloader_workers": 0,
+    "pin_memory": true,
+    "minimum_vram_headroom_fraction": 0.15
+  },
+  "runtime_validation": {
+    "selected_batch_size": 16
+  },
+  "main_model": {
+    "generator_blocks": 8,
+    "discriminator_blocks": 3,
+    "dropout": 0.5,
+    "negative_slope": 0.2,
+    "weight_initialization": "pytorch_default",
+    "adversarial_loss": "mse",
+    "discriminator_output": "linear"
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0002,
+    "betas": [0.5, 0.999],
+    "scheduler": "ExponentialLR",
+    "scheduler_gamma_per_epoch": 0.96,
+    "epochs": 100,
+    "early_stopping": false,
+    "training_seeds": [42, 43, 44]
+  },
+  "checkpoint_gate": {
+    "enabled": true,
+    "minimum_epoch": 10,
+    "interval_epochs": 10,
+    "parent_count": 16,
+    "samples_per_parent": 8,
+    "seed": 4242,
+    "reference_path_relative_to_config": "../data/validation_diversity_v1",
+    "reference_summary_sha256": "282ece4e1d803ebfe2b538dcb1aea4aa7ace5943eeba2b38090aa60cd8b1824e",
+    "thresholds": {
+      "amplitude_ratio_mean_min": 0.5,
+      "amplitude_ratio_mean_max": 1.5,
+      "amplitude_ratio_parent_max": 2.0,
+      "diversity_ratio_mean_min": 0.5,
+      "diversity_ratio_mean_max": 2.0,
+      "orientation_mae_degrees_max": 40.0,
+      "recent_discriminator_loss_min": 0.01,
+      "recent_loss_epochs": 3
+    }
+  }
+}

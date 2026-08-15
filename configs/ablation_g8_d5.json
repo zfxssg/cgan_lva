@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "code_version": "1.0.0",
+  "dataset": {
+    "path_relative_to_config": "../data/synthetic_v2",
+    "config_hash": "4aa93a5e6a434b569a21fb7bcd02ca3f388117428c9a2936c1dbfe5e4a02d72f",
+    "manifest_sha256": "7d8376d274433d21d9ee24922c3b171165d3d8cb7f092b0c2c5c5e84957fb987",
+    "training_scenarios": {"fold": 0.5, "fold_fault": 0.5}
+  },
+  "runtime": {
+    "device": "cuda",
+    "batch_size": 16,
+    "amp": true,
+    "amp_dtype": "float16",
+    "gradient_accumulation": false,
+    "gradient_accumulation_steps": 1,
+    "dataloader_workers": 0,
+    "pin_memory": true,
+    "minimum_vram_headroom_fraction": 0.15
+  },
+  "runtime_validation": {"selected_batch_size": 16},
+  "main_model": {
+    "generator_blocks": 8,
+    "discriminator_blocks": 5,
+    "dropout": 0.5,
+    "negative_slope": 0.2,
+    "weight_initialization": "pytorch_default",
+    "adversarial_loss": "mse",
+    "discriminator_output": "linear"
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0002,
+    "betas": [0.5, 0.999],
+    "scheduler": "ExponentialLR",
+    "scheduler_gamma_per_epoch": 0.96,
+    "epochs": 100,
+    "early_stopping": false,
+    "training_seeds": [42, 43, 44]
+  },
+  "checkpoint_gate": {"enabled": false}
+}

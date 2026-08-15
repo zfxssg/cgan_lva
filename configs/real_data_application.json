@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "code_version": "1.0.0",
+  "status": "FROZEN_REAL_DATA_APPLICATION_V1",
+  "data": {
+    "directory_relative_to_config": "../data/real_data",
+    "seismic_file": "seismic.csv",
+    "vp_file": "vp_inverted.dat",
+    "density_file": "den_inverted.dat",
+    "well_mapping_file": "well_to_cdp.csv",
+    "reference_fields_relative_to_config": "../data/validation_diversity_v1/reference_fields.npy",
+    "checkpoint_relative_to_config": "../outputs/training/20k/seed_42/checkpoints/checkpoint_epoch_0100.pt",
+    "checkpoint_sha256": "0fb41fe034858f01ac4fef3b76b5dd3b62a12181446ca9a115d8c34231728434"
+  },
+  "output": {
+    "directory_relative_to_config": "../outputs/real_data_application"
+  },
+  "domain": {
+    "cdp_min": 1500,
+    "cdp_max": 2300,
+    "time_min_ms": 2226.0,
+    "time_max_ms": 2510.0,
+    "sample_interval_ms": 2.0,
+    "expected_shape": [143, 801],
+    "vp_valid_min": 1000.0,
+    "density_valid_min": 1.0,
+    "density_to_kg_m3": 1000.0,
+    "expected_valid_run_min": 77,
+    "expected_valid_run_max": 85
+  },
+  "angle": {
+    "bandpass_hz": [5.0, 80.0],
+    "butterworth_order": 4,
+    "structure_tensor_scales": [[1.0, 3.0], [2.0, 6.0], [3.0, 9.0]],
+    "evaluation_minimum_coherence": 0.2,
+    "convention": "pixel_coordinate_axial_radians_from_horizontal_time_positive_down",
+    "model_adapter": "vertical_flip_keep_angle_values"
+  },
+  "frequency_separation": {
+    "cutoff_hz": 10.0,
+    "filter": "gaussian_zero_phase_reflect",
+    "gaussian_sigma_samples": 6.625259087984921,
+    "reference_scale_expected": 0.7468445888370265,
+    "reference_scale_tolerance": 1e-06
+  },
+  "wells": {
+    "anti_alias_cutoff_hz": 200.0,
+    "anti_alias_order": 4,
+    "used": [
+      {
+        "name": "DF13-2-1",
+        "file": "DF13-2-1.csv",
+        "cdp": 2226,
+        "time_shift_ms": -2.0,
+        "selection": "fixed"
+      },
+      {
+        "name": "DF13-2-3",
+        "file": "DF13-2-3.csv",
+        "cdp": 1605,
+        "time_shift_ms": 0.0,
+        "selection": "fixed"
+      },
+      {
+        "name": "DF13-2-8D",
+        "file": "DF13-2-8D.csv",
+        "cdp": 1871,
+        "time_shift_ms": -30.0,
+        "selection": "search",
+        "search_cdp_min": 1852,
+        "search_cdp_max": 1872,
+        "search_time_shift_min_ms": -40.0,
+        "search_time_shift_max_ms": 40.0,
+        "search_time_shift_step_ms": 2.0
+      }
+    ],
+    "excluded": [
+      {
+        "name": "DF13-2-7",
+        "reason": "outside_frozen_cdp_domain"
+      }
+    ],
+    "minimum_tie_correlation": 0.9,
+    "maximum_residual_std_ratio": 1.5,
+    "amplitude_aggregation": "arithmetic_mean_of_sample_standard_deviations"
+  },
+  "simulation": {
+    "realization_seeds": [
+      42001, 42002, 42003, 42004, 42005, 42006, 42007, 42008, 42009, 42010,
+      42011, 42012, 42013, 42014, 42015, 42016, 42017, 42018, 42019, 42020,
+      42021, 42022, 42023, 42024, 42025, 42026, 42027, 42028, 42029, 42030
+    ],
+    "pilot_count": 3,
+    "full_count": 30,
+    "range_major": 15.0,
+    "range_minor": 3.0,
+    "exponent_parameter": 1.0,
+    "dssla_search_radius": 10,
+    "dssla_max_neighbors": null,
+    "dssla_workers": 16,
+    "fftma_window_radius": 45,
+    "fftma_row_block": 4,
+    "cgan_training_seed": 42,
+    "cgan_dropout": 0.5,
+    "cgan_negative_slope": 0.2,
+    "device": "cuda"
+  },
+  "wavelet": {
+    "kind": "ricker",
+    "dominant_frequency_hz": 25.0,
+    "sample_interval_ms": 2.0,
+    "sample_count": 41,
+    "phase": "zero",
+    "normalization": "unit_peak",
+    "evaluation_mask_erosion_samples": 20
+  },
+  "gates": {
+    "angle_synthetic_mae_deg_max": 1.0,
+    "pilot_orientation_mae_deg_max": 40.0,
+    "filter_reconstruction_relative_error_max": 1e-06,
+    "gpu_peak_fraction_max": 0.8,
+    "require_positive_impedance": true,
+    "require_manual_pilot_acceptance": true
+  }
+}
